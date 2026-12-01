@@ -25,7 +25,18 @@
 
 ## 2. Browser Installation Guide
 
-**Requirements:** Git, [Node.js](https://nodejs.org/) (22.23 or newer), [pnpm](https://pnpm.io/installation) `12.21.0`, and a current version of **Chrome** or **Chromium**. No Rust toolchain, Docker, or database is needed to build or use the extension.
+### Option A: Download the prebuilt ZIP (recommended)
+
+Use a current version of **Chrome** or **Chromium**. No build tools, server, or database are needed.
+
+1. Download [**`lexistream-0.1.0-chrome.zip`**](https://github.com/JoovcFLOUR/lexistream/releases/download/v0.1.0/lexistream-0.1.0-chrome.zip). This is the extension package in [GitHub Releases](https://github.com/JoovcFLOUR/lexistream/releases), not the automatically generated **Source code (zip)**.
+2. Extract the ZIP to a folder you plan to keep.
+3. Open `chrome://extensions/` and enable **Developer mode** (*Modo do desenvolvedor*).
+4. Click **Load unpacked** (*Carregar sem compactação*) and select the extracted folder that contains `manifest.json`.
+
+### Option B: Build from source
+
+**Build requirements:** Git, [Node.js](https://nodejs.org/) (22.23 or newer), and [pnpm](https://pnpm.io/installation) `12.21.0`.
 
 ```bash
 git clone https://github.com/JoovcFLOUR/lexistream.git
@@ -34,12 +45,14 @@ pnpm install --frozen-lockfile
 pnpm --filter @lexistream/extension build
 ```
 
-1. Open `chrome://extensions/` and enable **Developer mode** (*Modo do desenvolvedor*).
-2. Click **Load unpacked** (*Carregar sem compactação*) and select `apps/extension/.output/chrome-mv3` inside the cloned repository. Select the folder that contains `manifest.json`.
-3. Open or reload a YouTube watch page with captions and turn on **CC**. Hover over a caption word to look it up, then click it to add it to your vocabulary.
-4. In the LexiStream popup, choose **Open Study Dashboard** to review saved words or **Dicionários Wiktionary** to download a dictionary. In the dashboard, click **Download** on the language pair you want to install.
+In `chrome://extensions/`, enable **Developer mode**, click **Load unpacked**, and select `apps/extension/.output/chrome-mv3` inside the cloned repository.
 
-This is a manual installation from source, not a Chrome Web Store installation. To update it, rebuild the extension and click **Reload** for LexiStream on the Extensions page.
+### Start using LexiStream
+
+1. Open or reload a YouTube watch page with captions and turn on **CC**. Hover over a caption word to look it up, then click it to add it to your vocabulary.
+2. In the LexiStream popup, choose **Open Study Dashboard** to review saved words or **Dicionários Wiktionary** to download a dictionary. In the dashboard, click **Download** on the language pair you want to install.
+
+Both options install an unpacked extension, not a Chrome Web Store version. To update, extract the new release ZIP into the same extension folder (or rebuild from source), then click **Reload** for LexiStream on the Extensions page.
 
 ## 3. Architecture & Optional Services
 
